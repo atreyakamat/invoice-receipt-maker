@@ -6,6 +6,34 @@ Instead of manually entering invoice information into spreadsheets or accounting
 
 ---
 
+## Status
+
+In development. The repo has a working code base for the web app (`client/`) and the API with its background workers (`server/`), plus the full set of plans in `docs/`. The feature list below is the product plan, so not every item is finished.
+
+## Run it
+
+You need Node.js 22 and Docker.
+
+```bash
+npm install
+cp .env.example server/.env      # fill in your own values
+docker compose up -d             # PostgreSQL and Redis
+cd server
+npx prisma db push
+npm run dev                      # API on http://localhost:3000
+```
+
+In a second terminal:
+
+```bash
+cd client
+npm run dev                      # web app on http://localhost:5173
+```
+
+The `Dockerfile` builds both into one image, and `docker-compose.production.yml` is for hosting it.
+
+---
+
 ## Overview
 
 Manual bookkeeping remains one of the largest operational bottlenecks for small businesses. Every month, thousands of invoices and receipts are manually entered into accounting software, consuming valuable time and introducing avoidable human errors.
@@ -122,13 +150,9 @@ Dashboard
 ## Repository Structure
 
 ```
-docs/
-architecture/
-database/
-api/
-design/
-deployment/
-testing/
+client/    React web app
+server/    Express API, Prisma schema and background workers
+docs/      Requirements, design and deployment plans
 ```
 
 ---
